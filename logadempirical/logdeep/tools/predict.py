@@ -340,6 +340,20 @@ class Predicter():
         elif self.model_name == "neurallog":
             model = NeuralLog(num_encoder_layers=1, num_heads=12, dim_model=768, dim_feedforward=2048,
                               droput=0.2).to(self.device)
+        elif self.model_name == "logrobust_neurallog":
+            model = NeuralLog(num_encoder_layers=self.num_encoder_layers,
+                              num_heads=self.num_heads,
+                              dim_model=self.input_size,
+                              dim_feedforward=self.dim_feedforward,
+                              droput=self.transformers_dropout).to(self.device)
+        elif self.model_name == "neurallog_logrobust":
+            lstm_model = robustlog
+            model_init = lstm_model(input_size=self.input_size,
+                                    hidden_size=self.hidden_size,
+                                    num_layers=self.num_layers,
+                                    vocab_size=len(vocab),
+                                    embedding_dim=self.embedding_dim)
+            model = model_init.to(self.device)
         else:
             lstm_model = robustlog
 

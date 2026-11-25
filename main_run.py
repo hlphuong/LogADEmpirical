@@ -9,6 +9,8 @@ from logadempirical.cnn import run_cnn
 from logadempirical.bert import run_logbert
 from logadempirical.plelog import run_plelog
 from logadempirical.neurallog import run_neuralog
+from logadempirical.logrobust_neurallog import run_logrobust_neurallog
+from logadempirical.neurallog_logrobust import run_neurallog_logrobust
 from logadempirical.dataset import process_dataset, parse_log, sample_raw_data, process_instance
 
 import sys
@@ -25,7 +27,9 @@ def arg_parser():
     parser = ArgumentParser()
     parser.add_argument("--model_name", help="which model to train", choices=["logbert", "deeplog", "loganomaly",
                                                                               "logrobust", "baseline", "neurallog",
-                                                                              "cnn", "autoencoder", "plelog"])
+                                                                              "cnn", "autoencoder", "plelog",
+                                                                              "logrobust_neurallog",
+                                                                              "neurallog_logrobust"])
     parser.add_argument("--dataset_name", help="which dataset to use", choices=["hdfs", "bgl", "tbird", "hdfs_2k",
                                                                                 "bgl_2k", "tdb", "spirit", "bo",
                                                                                 "bgl2", "hadoop"])
@@ -205,6 +209,10 @@ def main():
         pass
     elif args.model_name == "neurallog":
         run_neuralog(options)
+    elif args.model_name == "logrobust_neurallog":
+        run_logrobust_neurallog(options)
+    elif args.model_name == "neurallog_logrobust":
+        run_neurallog_logrobust(options)
     else:
         raise NotImplementedError(f"Model {args.model_name} is not defined")
 

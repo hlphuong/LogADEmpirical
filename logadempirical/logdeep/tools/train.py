@@ -80,7 +80,8 @@ class Trainer():
         self.random_sample = options["random_sample"]
 
         # detection model: predict the next log or classify normal/abnormal
-        if self.model_name in ["cnn", "logrobust", "autoencoder", "neurallog"]:
+        if self.model_name in ["cnn", "logrobust", "autoencoder", "neurallog",
+                                "logrobust_neurallog", "neurallog_logrobust"]:
             self.is_predict_logkey = False
         else:
             self.is_predict_logkey = True
@@ -154,6 +155,19 @@ class Trainer():
         elif self.model_name == "neurallog":
             self.model = NeuralLog(num_encoder_layers=1, num_heads=12, dim_model=768, dim_feedforward=2048,
                                    droput=0.2).to(self.device)
+        elif self.model_name == "logrobust_neurallog":
+            self.model = NeuralLog(num_encoder_layers=self.num_encoder_layers,
+                                   num_heads=self.num_heads,
+                                   dim_model=self.input_size,
+                                   dim_feedforward=self.dim_feedforward,
+                                   droput=self.transformers_dropout).to(self.device)
+        elif self.model_name == "neurallog_logrobust":
+            model_init = robustlog(input_size=self.input_size,
+                                   hidden_size=self.hidden_size,
+                                   num_layers=self.num_layers,
+                                   vocab_size=len(vocab),
+                                   embedding_dim=self.embedding_dim)
+            self.model = model_init.to(self.device)
         else:
             if self.model_name == "deeplog":
                 lstm_model = deeplog
